@@ -33,7 +33,7 @@ For non-trivial work with unresolved choices, before implementing:
    human partner pick one (see Lay out the approaches).
 2. Write the design doc, short or full (see Size the Work).
 3. Get their approval of that doc.
-4. Invoke the superpowers:writing-plans skill.
+4. If `writing-plans` is available, read and use it. If it is unavailable, use another available planning skill with the same purpose; if none exists, write a concise implementation plan directly. Do not claim an unavailable skill was invoked.
 
 If nothing is open when you write your first message and there's one
 sensible way, steps 1 to 3 happen in that message (see Your First
