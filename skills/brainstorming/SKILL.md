@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
+description: "Use this when a request involves meaningful ambiguity or design choices before creating features, changing behavior, or planning new work. Skip discussion for clear, small requests and carry them out directly."
 ---
 
 # Brainstorming
@@ -27,7 +27,7 @@ why?
   They'll tell you what to change.
 - **Something non-trivial is missing.** Start the conversation.
 
-Before you start implementing, you must, in order:
+For non-trivial work with unresolved choices, before implementing:
 
 1. Lay out the approaches in a message of their own, and have your
    human partner pick one (see Lay out the approaches).
@@ -64,7 +64,7 @@ already decided.
 Move the work forward, with one of these:
 
 - **They've already said what they want** (a spec, a plan, a detailed
-  request): aim for about 200 words for the whole message. Echo their
+  request): keep the message concise and proportionate to the request. Echo their
   request back in your own words, so they can see whether you've got its
   shape: what they want, who it's for, and why, as far as they've said.
   Add what you found that bears on it: how the relevant parts work today
@@ -233,12 +233,7 @@ Only what they said goes in as theirs. Anything you filled in goes in
 as your proposal, with your reason. End each chunk by asking what's wrong
 or missing.
 
-Before you send a chunk, check it: does it describe something they'll
-look at, like a page, a screen, a schedule, or a printout? If so, put a
-text sketch next to the description. If the look itself is theirs to
-decide and they haven't seen the visual companion offer yet, send the
-offer instead (its own message, below) and hold the chunk for the next
-message. Once they've accepted, put a mockup next to the description.
+Before sending a chunk, check whether a short text sketch would make a visual description clearer. Include one when useful.
 
 ## Size the Work
 
@@ -277,47 +272,26 @@ For a small change, the short design covers the same points in a line
 or two each and goes straight to your human partner, without the
 builder check.
 
-**Where it goes:** in a software repo,
-`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed by path
-so nothing else already staged goes in with it:
-`git add -- "<path>" && git commit -m "<message>" -- "<path>"`.
-Otherwise, pick a sensible place and say where. Your human partner's
-preferences override both.
+**Where it goes:** for a substantial software project, use
+`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` unless the project
+already has a better convention or the user specifies another location.
+Do not commit unless the user asks for a commit.
 
-**Builder check** (for a project): dispatch a fresh subagent with
-`builder-check-prompt.md` in this directory. When you tell your human
-partner you're writing it up, say a reviewer will read it first and you
-may come back once with a few questions. Don't hand over the document
-until the check is back. Sort what the builder asks into three piles:
-
-- **Answered already** by the conversation or the project: put the answer
-  in the document.
-- **Minor:** a sensible builder could settle it without changing what gets
-  built. Settle it yourself and mark it in the document as your call.
-- **Theirs:** only your human partner can answer it, and the answer changes
-  what gets built.
-
-Bring the "theirs" pile in one message, most important first. Update the
-document with their answers, then hand it over with a short list of the
-calls you made so they can check those while reading. That's the only
-round of questions the check produces. Without a subagent tool, read the
-document as that builder yourself.
+**Builder check** (for a substantial project): when an independent reviewer
+or suitable subagent is available and appropriate, use it. Otherwise review the document yourself and ask the user only for decisions that materially affect the result.
 
 <HARD-GATE>
-Nothing gets built until your human partner approves the design: the
-change itself when you showed it whole, the short design doc for a small
-change, the full one for a project.
-Building includes writing product code, scaffolding, installing
-dependencies, creating projects, and invoking an implementation skill.
-Reading and exploring are fine.
+For substantial or materially ambiguous work, do not implement until the
+user approves the agreed design. Approval can cover the exact change
+shown, a short design, or a full design document, depending on scope.
 
-Two exceptions. If they opted out of the questions, the skill is done
-and the gate goes with it. A spike they said yes to may be built; it
-stays labeled throwaway, and keeping what it produced is a new request
-that comes back through this gate.
+Two exceptions: if the user opts out of discussion, proceed with the
+request; and an explicitly approved spike may be built as throwaway work.
 
-After the design doc is approved, the next step is the plan: invoke
-superpowers:writing-plans and no other skill.
+After approval for substantial work, prepare an implementation plan
+using the writing-plans skill if available and applicable. For small,
+clear work, follow the normal workflow without requiring a separate
+design document or plan.
 </HARD-GATE>
 
 ## Red Flags
@@ -332,24 +306,8 @@ superpowers:writing-plans and no other skill.
 | "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc you haven't written isn't approved. |
 | "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
 
-## Visual Companion
+## Visual sketches
 
-A browser tab for showing mockups, diagrams, and prototypes. It's a
-tool, not a mode: accepting it doesn't send every question to the
-browser.
-
-**Offer it just-in-time.** Offer it the first time one of the moments
-above comes up, never upfront. The offer is its own message with nothing
-else in it:
-
-> "This might be easier if I show you. Want me to open a browser tab with some mockups?"
-
-If they decline, stay in text and don't offer again unless they raise it.
-
-**Per question, ask: would they understand this better by seeing it?**
-Mockups, layouts, diagrams, and side-by-side designs go in the browser.
-Requirements, scope, tradeoffs, and conceptual choices stay in text. A
-question about a UI topic isn't automatically a visual question.
-
-If they accept, read `visual-companion.md` in this directory before
-starting the server.
+When a layout or flow is easier to understand visually, include a small
+text sketch or diagram in the conversation. Keep requirements and tradeoffs
+in plain text. This skill does not start a local server or send access URLs.

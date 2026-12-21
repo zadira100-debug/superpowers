@@ -1,69 +1,33 @@
 ---
 name: requesting-code-review
-description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
+description: Use when an independent review would help assess changes against requirements, especially for consequential, complex, or integration-bound work.
 ---
 
 # Requesting Code Review
 
-Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history.
+## When review helps
 
-**Core principle:** Review early, review often.
+Consider an independent review when changes are broad, high risk, security-sensitive, difficult to verify, or about to be integrated into a shared destination. Follow project guidance and the user's preference. A review is optional when unavailable or disproportionate to a small, clear change.
 
-## When to Request Review
+## Choose a review method
 
-**Mandatory:**
-- After completing major feature
-- Before merge to main
+First check whether a suitable reviewer tool is available and authorized. If so, provide a focused description of the change, requirements, and exact files or revision range. Do not promise isolated context or a model capability unless the tool guarantees it.
 
-**Optional but valuable:**
-- When stuck (fresh perspective)
-- Before refactoring (baseline check)
-- After fixing complex bug
+If no independent reviewer is available, review the relevant diff yourself as a separate pass when useful. Be clear about the limits of self-review.
 
-**Executing a plan?** superpowers:subagent-driven-development reviews each task with its own task reviewer, and both it and superpowers:executing-plans end with one whole-branch review using [code-reviewer.md](code-reviewer.md). Follow their review steps; don't add a review of your own after each task.
+## Prepare useful context
 
-## How to Request
+Include:
 
-**1. Get git SHAs:**
-```bash
-BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
-HEAD_SHA=$(git rev-parse HEAD)
-```
+- What changed and why
+- Requirements or approved design to compare against
+- The relevant file list or exact base and head revisions, if using Git
+- Areas where mistakes would have the greatest impact
 
-**2. Dispatch code reviewer subagent:**
+Avoid sending unrelated conversation history or sensitive data. Use the reviewer's expected format when one exists.
 
-Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
+## Act on feedback
 
-**Placeholders:**
-- `[DESCRIPTION]` - Brief summary of what you built
-- `[PLAN_OR_REQUIREMENTS]` - What it should do
-- `[BASE_SHA]` - Starting commit
-- `[HEAD_SHA]` - Ending commit
+Evaluate each finding against the code and requirements. Fix substantiated issues within scope, explain reasoned disagreements, and ask the user when feedback implies a material scope or behavior change. Choose verification proportionate to each fix and report what was actually checked.
 
-**3. Act on feedback:**
-- Fix Critical issues immediately
-- Fix Important issues before proceeding
-- Note Minor issues for later
-- Push back if reviewer is wrong (with reasoning)
-
-## Common Rationalizations
-
-| Excuse | Reality |
-|--------|---------|
-| "I'll just review the diff myself instead of dispatching a reviewer" | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
-| "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
-
-## Red Flags
-
-**Never:**
-- Skip review because "it's simple"
-- Ignore Critical issues
-- Proceed with unfixed Important issues
-- Argue with valid technical feedback
-
-**If reviewer wrong:**
-- Push back with technical reasoning
-- Show code/tests that prove it works
-- Request clarification
-
-See template at: [code-reviewer.md](code-reviewer.md)
+Do not apply severity labels unless the project or reviewer format uses them. Do not claim review occurred if no reviewer inspected the work.
